@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WhatsApp Clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <header class="sidebar__header">
+          <div class="user">
+            <div class="avatar">JD</div>
+            <div>
+              <p class="user__name">Jane Doe</p>
+              <p class="user__status">Online</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button aria-label="New chat">+</button>
+            <button aria-label="More options">⋮</button>
+          </div>
+        </header>
+
+        <div class="sidebar__search">
+          <input
+            type="text"
+            id="chat-search"
+            placeholder="Search or start new chat"
+          />
+        </div>
+
+        <section id="chat-list" class="chat-list"></section>
+      </aside>
+
+      <main class="chat">
+        <header class="chat__header" id="chat-header">
+          <div class="chat__contact">
+            <div class="avatar avatar--sm">--</div>
+            <div>
+              <p class="chat__name">Select a chat</p>
+              <p class="chat__status">No chat selected</p>
+            </div>
+          </div>
+          <div class="chat__actions">
+            <button aria-label="Search in chat">🔍</button>
+            <button aria-label="Attach files">📎</button>
+            <button aria-label="Menu">⋮</button>
+          </div>
+        </header>
+
+        <section class="chat__body" id="chat-body">
+          <div class="empty-state">
+            <h2>Welcome to WhatsApp Clone</h2>
+            <p>Select a chat to start messaging.</p>
+          </div>
+        </section>
+
+        <footer class="chat__input">
+          <button aria-label="Emoji">😊</button>
+          <input
+            type="text"
+            id="message-input"
+            placeholder="Type a message"
+            disabled
+          />
+          <button aria-label="Send message" id="send-button" disabled>➤</button>
+        </footer>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+

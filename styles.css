@@ -1,0 +1,267 @@
+:root {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #111b21;
+  background-color: #0b141a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #009688 0%, #0b141a 35%);
+}
+
+.app {
+  width: min(1200px, 95vw);
+  height: min(800px, 92vh);
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  background: #f0f2f5;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.sidebar {
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e9edef;
+}
+
+.sidebar__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e9edef;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #dfe5ec;
+  color: #54656f;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+.avatar--sm {
+  width: 40px;
+  height: 40px;
+  font-size: 0.9rem;
+}
+
+.user__name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.user__status {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #54656f;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button,
+.chat__actions button,
+.chat__input button {
+  border: none;
+  background: transparent;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #54656f;
+  padding: 6px;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.actions button:hover,
+.chat__actions button:hover,
+.chat__input button:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.sidebar__search {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e9edef;
+}
+
+.sidebar__search input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 25px;
+  border: none;
+  background: #f0f2f5;
+  color: #111b21;
+}
+
+.sidebar__search input:focus {
+  outline: 2px solid #d1d7db;
+}
+
+.chat-list {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.chat-preview {
+  display: grid;
+  grid-template-columns: auto 1fr max-content;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #f5f6f6;
+  cursor: pointer;
+  align-items: center;
+  transition: background 0.15s ease;
+}
+
+.chat-preview:hover,
+.chat-preview.active {
+  background: #f0f2f5;
+}
+
+.chat-preview__meta {
+  font-size: 0.8rem;
+  color: #667781;
+}
+
+.chat-preview__message {
+  grid-column: 2 / span 2;
+  font-size: 0.9rem;
+  color: #54656f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  background: #efeae2;
+}
+
+.chat__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid #d1d7db;
+  background: #f0f2f5;
+}
+
+.chat__contact {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.chat__name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.chat__status {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #54656f;
+}
+
+.chat__body {
+  flex: 1;
+  background: url("https://www.transparenttextures.com/patterns/cubes.png"),
+    #efeae2;
+  padding: 32px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty-state {
+  margin: auto;
+  text-align: center;
+  color: #54656f;
+}
+
+.message {
+  max-width: clamp(160px, 60%, 520px);
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  align-self: flex-start;
+  position: relative;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.message.sent {
+  background: #d9fdd3;
+  align-self: flex-end;
+}
+
+.message__text {
+  margin: 0 0 6px;
+}
+
+.message__meta {
+  font-size: 0.75rem;
+  color: #667781;
+  text-align: right;
+}
+
+.chat__input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid #d1d7db;
+  background: #f0f2f5;
+}
+
+.chat__input input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 24px;
+  border: none;
+  background: #ffffff;
+  font-size: 1rem;
+}
+
+.chat__input input:focus {
+  outline: 2px solid #d1d7db;
+}
+
+.chat__input button {
+  font-size: 1.3rem;
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+}
+
